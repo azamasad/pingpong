@@ -26,6 +26,8 @@ func newHarnessJobs(t *testing.T, heavyURL, fastURL string) *httptest.Server {
 	reg := registry.New(cfg, g)
 	reg.RefreshMachine(context.Background(), "mane")
 	reg.RefreshMachine(context.Background(), "firmino")
+	reg.Start(context.Background())
+	t.Cleanup(reg.Stop)
 	st, err := store.Open(cfg.Storage.DataDir)
 	if err != nil {
 		t.Fatal(err)

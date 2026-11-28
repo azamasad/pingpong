@@ -4,6 +4,7 @@ package api_test
 
 import (
 	"fmt"
+	"io"
 	"net/http"
 	"strings"
 	"testing"
@@ -39,11 +40,16 @@ func TestExportLargeBatchRSSGate(t *testing.T) {
 	}
 	_ = decodeJSON(res, &created)
 	waitBatchDone(t, ts, created.ID)
+	t.Cleanup(func() { stopBatchBeforeClose(ts, created.ID) })
 
 	mid, _ := rssKB()
 	exp, _ := http.NewRequest(http.MethodGet, ts.URL+"/api/batches/"+created.ID+"/export?format=csv", nil)
 	exp.Host = "localhost"
-	_, _ = http.DefaultClient.Do(exp)
+	expRes, expErr := http.DefaultClient.Do(exp)
+	if expErr == nil {
+		_, _ = io.Copy(io.Discard, expRes.Body)
+		expRes.Body.Close()
+	}
 	after, _ := rssKB()
 	_ = before
 	deltaMB := float64(after-mid) / 1024

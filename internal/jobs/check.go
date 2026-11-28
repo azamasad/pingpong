@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"strings"
+	"time"
 
 	"github.com/azamasad/pingpong/internal/logx"
 	"github.com/azamasad/pingpong/internal/route"
@@ -149,7 +150,14 @@ func (s *Service) onAnswerFinished(ctx context.Context, parent *store.Job, stats
 		_ = s.store.ClearCheckPending(ctx, parent.ID)
 		return
 	}
-	_ = s.createCheckStage(ctx, parent, spec, stats)
+	// A locked write rolls the insert back and leaves check_pending set.
+	// Retry so one busy database does not leave the batch pending forever.
+	for i := 0; i < 3; i++ {
+		if err := s.createCheckStage(ctx, parent, spec, stats); err == nil {
+			return
+		}
+		time.Sleep(100 * time.Millisecond)
+	}
 }
 
 func (s *Service) recoverPendingChecks(ctx context.Context) {

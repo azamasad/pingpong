@@ -179,7 +179,8 @@ func waitBatchDone(t *testing.T, ts *httptest.Server, id string) {
 	t.Helper()
 	// 30s, not 8s. A loaded CI runner can still be finishing the previous
 	// batch's goroutines, and an 8s budget failed once on the same commit
-	// that passed in the other workflow.
+	// that passed in the other workflow. The harness retries a down machine
+	// within this budget (D-128).
 	deadline := time.Now().Add(30 * time.Second)
 	last := "no sample"
 	for time.Now().Before(deadline) {
@@ -203,8 +204,22 @@ func waitBatchDone(t *testing.T, ts *httptest.Server, id string) {
 		if view["pending"] == float64(0) {
 			return
 		}
-		last = fmt.Sprintf("pending=%v total=%v", view["pending"], view["total"])
+		last = fmt.Sprintf("pending=%v total=%v jobs=%s", view["pending"], view["total"], jobStates(view))
 		time.Sleep(30 * time.Millisecond)
 	}
 	t.Fatalf("batch timeout: %s", last)
+}
+
+func jobStates(view map[string]any) string {
+	jobs, _ := view["jobs"].([]any)
+	parts := make([]string, 0, len(jobs))
+	for _, item := range jobs {
+		m, _ := item.(map[string]any)
+		code := ""
+		if errObj, ok := m["error"].(map[string]any); ok {
+			code, _ = errObj["code"].(string)
+		}
+		parts = append(parts, fmt.Sprintf("%v:%v:%s", m["status"], m["stage"], code))
+	}
+	return strings.Join(parts, ",")
 }
