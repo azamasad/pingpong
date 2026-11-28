@@ -221,6 +221,9 @@ doctor check. Listed in [V7-ALIASES.md](V7-ALIASES.md) section 8.
 
 - Stress run: a 2-second run against a fake Ollama finishes at least one job on
   Mane, then `DELETE /api/stress` stops it and cancels its jobs.
+- `POST /api/stress` accepts 1 to 43200 seconds and rejects 0 and 43201. The
+  page keeps 1 and 2 hours and adds 4, 6, 8 and 12 hours
+  (`TestStressSecondsCap`).
 - Per-request log: the log whitelist keeps speed and outcome fields and drops
   anything else, so prompts and outputs cannot leak (`internal/logx`).
 - A finished job's `done` event carries speed `stats`.

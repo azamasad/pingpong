@@ -38,10 +38,13 @@ routing:
   auto_role: heavy
   fast_role: fast
 health:
-  interval: 1h
+  interval: 1s
+  timeout: 1s
   refresh_on_model_miss: true
+retry:
+  retry_interval: 1s
 timeouts:
-  first_token_timeout: 30s
+  first_token_timeout: 8s
   idle_token_timeout: 5s
   heartbeat_interval: 1s
 `

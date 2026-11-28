@@ -423,13 +423,14 @@ Needs `storage.data_dir`, because it submits batch-lane jobs.
 
 | Method and path | Purpose |
 |---|---|
-| `POST /api/stress` | Start. Body `{"target":"mane"\|"firmino"\|"both","seconds":1..7200}`. Answers `409 CONFLICT` if a run is already going |
+| `POST /api/stress` | Start. Body `{"target":"mane"\|"firmino"\|"both","seconds":1..43200}`. Answers `409 CONFLICT` if a run is already going |
 | `GET /api/stress` | State: `running`, `target`, `started_at`, `until`, `remaining_seconds`, `queued`, `last_err`, and per machine `done`, `failed`, `output_tps_median`/`min`/`max`, `prompt_tps_median`, `load_ms_median`, `total_ms_median` |
 | `DELETE /api/stress` | Stop and cancel the jobs it created |
 
 Each tick it keeps two short batch jobs open per machine (a one-paragraph
 prompt, `num_predict` 128). It runs inside the router, so closing the browser
-does not stop it. Shutdown stops it.
+does not stop it. Shutdown stops it. The page offers 1, 2, 4, 6, 8 and 12
+hours. Any whole number of seconds from 1 to 43200 is accepted (D-127).
 
 ### 4.5 Speed stats on a finished request
 
