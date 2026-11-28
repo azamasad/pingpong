@@ -3,6 +3,7 @@ package api
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"net/http"
 	"sort"
 	"sync"
@@ -16,6 +17,8 @@ const (
 	stressPrompt     = "Write one short paragraph about how a packet crosses a home network."
 	stressNumPredict = 128
 	stressAhead      = 2
+	// stressMaxSeconds is twelve hours. The page lists 1, 2, 4, 6, 8 and 12 hours (D-127).
+	stressMaxSeconds = 12 * 60 * 60
 )
 
 // stressRun is one soak test. It keeps each chosen machine busy by submitting
@@ -65,8 +68,8 @@ func (s *Server) handleStressStart(w http.ResponseWriter, r *http.Request) {
 		writeErr(w, apperrors.New("BAD_REQUEST", "invalid json"))
 		return
 	}
-	if body.Seconds < 1 || body.Seconds > 2*60*60 {
-		writeErr(w, apperrors.New("BAD_REQUEST", "seconds must be from 1 to 7200"))
+	if body.Seconds < 1 || body.Seconds > stressMaxSeconds {
+		writeErr(w, apperrors.New("BAD_REQUEST", fmt.Sprintf("seconds must be from 1 to %d", stressMaxSeconds)))
 		return
 	}
 	machines, err := s.stressMachines(body.Target)

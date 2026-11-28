@@ -37,7 +37,7 @@
 | **Export (V7.4)** | Downloading a batch or job list as CSV or Markdown |
 | **Thread (V7.5)** | A saved conversation bound to one machine and model. Each turn is a job |
 | **Schedule (V7.7)** | A saved daily or weekly rule that submits a job or batch, created from the page |
-| **Stress run** | A server-side soak, started from the Stress tab, that keeps short batch jobs flowing to Mane, Firmino or both for up to 2 hours |
+| **Stress run** | A server-side soak, started from the Stress tab, that keeps short batch jobs flowing to Mane, Firmino or both for up to 12 hours (D-127) |
 | **Mixture-of-experts (MoE)** | A model with many parameters in total but only a few used per token (the Firmino model has 30B in total and about 3.3B active). Much faster on CPU than a dense model of the same size |
 | **Dense model** | A model that uses all its parameters for every token (for example `qwen2.5:14b`). Slower on CPU |
 | **Tailnet** | The private Tailscale network the owner's devices are on |

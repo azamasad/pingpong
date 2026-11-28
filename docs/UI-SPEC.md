@@ -69,7 +69,7 @@ The page has three tabs: **Chat** (everything above), **Status** and **Stress**.
 | Tab | Description |
 |---|---|
 | Status | Machines (reachable, models, in flight), job counts by status and lane, oldest waiting job age, router memory and uptime. Reads `GET /api/status`. Never shows prompts or outputs |
-| Stress | Pick a target (mane, firmino, both) and a duration (1 to 7200 seconds), then Start or Stop. Shows remaining time and, per machine, done and failed counts and median, minimum and maximum speeds. The run is on the server and survives closing the page. Reads `/api/stress` |
+| Stress | Pick a target (mane, firmino, both) and a length (1, 2, 4, 6, 8 or 12 hours; the API accepts 1 to 43200 seconds), then Start or Stop. Shows remaining time and, per machine, done and failed counts and median, minimum and maximum speeds. The run is on the server and survives closing the page. Reads `/api/stress` |
 
 ## 3b. Batches and Templates tabs (V7.1 to V7.3, built)
 

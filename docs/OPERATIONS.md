@@ -169,7 +169,7 @@ Firmino. Everything is private and local. Results are appended to
 | Quick speed of one model | `sh deploy/bench/quick.sh MACHINE MODEL`. Sends a short and a long prompt (`num_predict` 128) and prints generation and prompt tokens/s, load and total time |
 | Which model answers better | `python3 deploy/bench/quality.py`. Sends the same six prompts (plus your own, one per line in `~/my-prompts.txt`) to each contestant at temperature 0, shows the answers blind as A, B, C in `~/pingpong-quality.txt`, and writes the key to `~/pingpong-quality-key.txt`. Set contestants with `PINGPONG_CONTESTANTS=mane:llama3.1:8b,firmino:MODEL`. Add `@N` to a contestant for a bigger answer budget (needed for reasoning models, see section 13) |
 | Summarise the router log (speeds, retries, loads per machine) | `python3 deploy/bench/logsummary.py [LOGFILE] [--since UTC-time]` |
-| Long soak on both machines | The **Stress** tab on the page. Choose a target (mane, firmino, both) and a duration (up to 2 hours), then Start. It keeps two short batch jobs queued per machine and shows done and failed counts and median speeds. Stop cancels its jobs. Closing the browser does not stop it |
+| Long soak on both machines | The **Stress** tab on the page. Choose a target (mane, firmino, both) and a length (1, 2, 4, 6, 8 or 12 hours), then Start. It keeps two short batch jobs queued per machine and shows done and failed counts and median speeds. Stop cancels its jobs. Closing the browser does not stop it |
 
 The auto-checks in the quality script cover math, an exact 3-line format, a
 25-word summary and a short explanation. They only catch obvious failures, so
@@ -221,8 +221,9 @@ stays Ollama only for this soak. Hardware cards do not have to be up.
 2. On Firmino, in an SSH session, run `watch -n 10 'sensors | grep -i -E "temp|tctl"; free -h | head -2; ollama ps'`
    and leave it up. (Type `export OLLAMA_HOST=<FIRMINO_TAILSCALE_IP>:11434`
    first, with the real address and no brackets.)
-3. Open the page from the MacBook Air, Stress tab. Target **both**, seconds
-   **3600**, Start. (The maximum is 7200. Start with an hour.)
+3. Open the page from the MacBook Air, Stress tab. Target **both**, length
+   **1 hour**, Start. (The list is 1, 2, 4, 6, 8 and 12 hours. The longest is
+   43200 seconds. Start with an hour.)
 4. After about 20 minutes, in the Chat tab, send one short question with the
    **fast** flag. It should answer within a few seconds, even though the stress
    run is busy: interactive requests are admitted ahead of the soak's batch jobs.

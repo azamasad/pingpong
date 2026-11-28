@@ -150,7 +150,7 @@ Requested by the owner to test both machines without typing prompts, and to
 gather data for tuning. Kept small (D-075, D-076, D-077).
 
 - **Stress tab** and `POST/GET/DELETE /api/stress`: a server-side soak of up to
-  2 hours on Mane, Firmino or both. It runs on the batch lane with short
+  12 hours on Mane, Firmino or both (D-127). It runs on the batch lane with short
   prompts, so it does not depend on the browser staying open.
 - **Per-request log line** with speeds and outcome, never content.
 - **Speed shown on the page** when a request finishes.
